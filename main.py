@@ -32,6 +32,10 @@ def main() -> None:
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(ENTRY, encoding="utf-8")
+    # Verify the bytes on disk are exactly the entry: a silent short write
+    # would hand the judge a different word, and there is no second chance
+    # once the entry is graded.
+    assert out.read_text(encoding="utf-8") == ENTRY, "entry.txt mismatch"
 
 
 if __name__ == "__main__":
